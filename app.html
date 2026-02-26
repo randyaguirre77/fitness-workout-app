@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>App Prototype | Fitness Workout Plan Generator</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* =======================
+           App-Specific Styles
+        ======================= */
+        body {
+            background: linear-gradient(135deg, #f6f1e7, #fffaf2);
+            font-family: 'Inter', sans-serif;
+        }
+
+        .app-container {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+            max-width: 900px;
+            margin: 50px auto;
+            padding: 0 20px;
+        }
+
+        form {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        label {
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        select, input[type="number"], input[type="text"], textarea {
+            width: 100%;
+            padding: 0.8rem 1rem;
+            border-radius: 10px;
+            border: 1px solid #ccc;
+            transition: all 0.3s ease;
+        }
+
+        select:focus, input:focus, textarea:focus {
+            outline: none;
+            border-color: #d14b2c;
+            box-shadow: 0 0 10px rgba(209, 75, 44, 0.3);
+        }
+
+        button {
+            background-color: #d14b2c;
+            color: #fff;
+            padding: 0.8rem 1.5rem;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        button::after {
+            content: "";
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+            background: radial-gradient(circle, rgba(255,255,255,0.4) 10%, transparent 10.01%);
+            background-repeat: no-repeat;
+            background-position: 50%;
+            transform: scale(10,10);
+            opacity: 0;
+            transition: transform 0.5s, opacity 1s;
+        }
+
+        button:active::after {
+            transform: scale(0,0);
+            opacity: 0.3;
+            transition: 0s;
+        }
+
+        button:hover {
+            background-color: #8f2c18;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .card {
+            background: linear-gradient(145deg, #fffaf2, #f6f1e7);
+            padding: 35px;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.12);
+        }
+
+        .checkbox-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .checkbox-group label {
+            font-weight: normal;
+        }
+
+        #result {
+            background-color: #fffaf2;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+            margin-top: 20px;
+        }
+
+        #result p {
+            padding: 8px 12px;
+            border-radius: 8px;
+            transition: transform 0.3s ease, background-color 0.3s ease;
+            margin: 5px 0;
+        }
+
+        #result p:hover {
+            transform: translateY(-2px);
+            background-color: rgba(209, 75, 44, 0.05);
+        }
+
+        details {
+            margin-bottom: 15px;
+            padding: 10px;
+            border-radius: 8px;
+            background-color: rgba(255,255,255,0.6);
+            transition: background-color 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        details:hover {
+            background-color: rgba(255,255,255,0.8);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        summary {
+            font-weight: 600;
+            cursor: pointer;
+            outline: none;
+        }
+
+        @media (max-width: 600px) {
+            h1 {
+                font-size: 2.2rem;
+            }
+
+            h2 {
+                font-size: 1.5rem;
+            }
+
+            nav a {
+                margin: 0 10px;
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<nav>
+    <a href="index.html">Home</a> |
+    <a href="about.html">About</a> |
+    <a href="app.html">App Prototype</a> |
+    <a href="marketing.html">Marketing</a> |
+    <a href="userguide.html">User Guide</a>
+</nav>
+
+<hr>
+
+<div class="app-container">
+
+    <div class="card">
+        <h1>Workout Plan Generator</h1>
+        <p>Fill out the form below to generate a personalized workout plan.</p>
+
+        <form id="workoutForm">
+
+            <label for="goal">Fitness Goal:</label>
+            <select id="goal">
+                <option value="strength">Strength</option>
+                <option value="endurance">Endurance</option>
+                <option value="weightloss">Weight Loss</option>
+            </select>
+
+            <label for="level">Experience Level:</label>
+            <select id="level">
+                <option value="beginner">Beginner</option>
+                <option value="intermediate">Intermediate</option>
+            </select>
+
+            <label for="days">Workout Days Per Week:</label>
+            <input type="number" id="days" min="1" max="7" placeholder="1–7">
+
+            <label>Preferred Workout Focus:</label>
+            <div class="checkbox-group">
+                <label><input type="checkbox" id="upper" value="Upper Body"> Upper Body</label>
+                <label><input type="checkbox" id="lower" value="Lower Body"> Lower Body</label>
+                <label><input type="checkbox" id="full" value="Full Body"> Full Body</label>
+                <label><input type="checkbox" id="core" value="Core"> Core</label>
+                <label><input type="checkbox" id="cardio" value="Cardio"> Cardio</label>
+            </div>
+
+            <label for="equipment">Equipment Available:</label>
+            <select id="equipment">
+                <option value="none">None</option>
+                <option value="dumbbells">Dumbbells</option>
+                <option value="bands">Resistance Bands</option>
+                <option value="full">Full Gym</option>
+            </select>
+
+            <label for="duration">Workout Duration:</label>
+            <select id="duration">
+                <option value="15">15 minutes</option>
+                <option value="30">30 minutes</option>
+                <option value="45">45 minutes</option>
+                <option value="60">60 minutes</option>
+            </select>
+
+            <h3>Enter Your Current Maxes (Optional)</h3>
+
+            <label for="bench">Bench Press Max:</label>
+            <input type="number" id="bench" min="0" placeholder="Enter weight">
+            <select id="benchUnknown">
+                <option value="unknown">Don't Know</option>
+            </select>
+
+            <label for="shoulder">Shoulder Press Max:</label>
+            <input type="number" id="shoulder" min="0" placeholder="Enter weight">
+            <select id="shoulderUnknown">
+                <option value="unknown">Don't Know</option>
+            </select>
+
+            <label for="row">Row Max:</label>
+            <input type="number" id="row" min="0" placeholder="Enter weight">
+            <select id="rowUnknown">
+                <option value="unknown">Don't Know</option>
+            </select>
+
+            <label for="squat">Squat Max:</label>
+            <input type="number" id="squat" min="0" placeholder="Enter weight">
+            <select id="squatUnknown">
+                <option value="unknown">Don't Know</option>
+            </select>
+
+            <label for="deadlift">Deadlift Max:</label>
+            <input type="number" id="deadlift" min="0" placeholder="Enter weight">
+            <select id="deadliftUnknown">
+                <option value="unknown">Don't Know</option>
+            </select>
+
+            <button type="button" onclick="generateWorkout()">Generate Workout Plan</button>
+
+        </form>
+    </div>
+
+    <div id="result" class="card"></div>
+
+</div>
+
+<script>
+function generateWorkout() {
+    let goal = document.getElementById("goal").value;
+    let level = document.getElementById("level").value;
+    let days = parseInt(document.getElementById("days").value);
+    let duration = document.getElementById("duration").value;
+    let equipmentChoice = document.getElementById("equipment").value;
+
+    let focusSelected = [];
+    if(document.getElementById("upper").checked) focusSelected.push("Upper Body");
+    if(document.getElementById("lower").checked) focusSelected.push("Lower Body");
+    if(document.getElementById("full").checked) focusSelected.push("Full Body");
+    if(document.getElementById("core").checked) focusSelected.push("Core");
+    if(document.getElementById("cardio").checked) focusSelected.push("Cardio");
+
+    if (!days || days < 1 || days > 7) {
+        document.getElementById("result").innerHTML =
+            "<p>Please enter a valid number of workout days (1–7).</p>";
+        return;
+    }
+
+    let benchMax = document.getElementById("bench").value || "unknown";
+    let shoulderMax = document.getElementById("shoulder").value || "unknown";
+    let rowMax = document.getElementById("row").value || "unknown";
+    let squatMax = document.getElementById("squat").value || "unknown";
+    let deadliftMax = document.getElementById("deadlift").value || "unknown";
+
+    const allExercises = [
+        {name: "Push-ups", type: "Upper Body", equipment: "none"},
+        {name: "Bench Press", type: "Upper Body", equipment: "dumbbells"},
+        {name: "Shoulder Press", type: "Upper Body", equipment: "dumbbells"},
+        {name: "Pull-ups", type: "Upper Body", equipment: "full"},
+        {name: "Squats", type: "Lower Body", equipment: "none"},
+        {name: "Deadlifts", type: "Lower Body", equipment: "dumbbells"},
+        {name: "Lunges", type: "Lower Body", equipment: "none"},
+        {name: "Plank", type: "Core", equipment: "none"},
+        {name: "Mountain Climbers", type: "Core", equipment: "none"},
+        {name: "Burpees", type: "Full Body", equipment: "none"},
+        {name: "Jump Rope", type: "Cardio", equipment: "none"},
+        {name: "Cycling", type: "Cardio", equipment: "full"}
+    ];
+
+    // Correct equipment filtering
+    let filteredExercises = allExercises.filter(ex => {
+        let typeMatch = focusSelected.length === 0 || focusSelected.includes(ex.type);
+        let equipmentMatch = false;
+        if (equipmentChoice === "full") equipmentMatch = true; // Full gym can do everything
+        else if (equipmentChoice === "dumbbells") equipmentMatch = ex.equipment === "none" || ex.equipment === "dumbbells";
+        else if (equipmentChoice === "bands") equipmentMatch = ex.equipment === "none" || ex.equipment === "bands";
+        else if (equipmentChoice === "none") equipmentMatch = ex.equipment === "none";
+        return typeMatch && equipmentMatch;
+    });
+
+    function shuffle(array) {
+        for (let i = array.length - 1; i > 0; i--) {
+            let j = Math.floor(Math.random() * (i + 1));
+            [array[i], array[j]] = [array[j], array[i]];
+        }
+        return array;
+    }
+
+    let resultHTML = `<p><strong>Days per week:</strong> ${days}</p>`;
+    resultHTML += `<p><strong>Duration:</strong> ${duration} minutes</p>`;
+
+    for (let d = 1; d <= days; d++) {
+        resultHTML += `<details open><summary>Day ${d}</summary>`;
+        let dailyPool = shuffle([...filteredExercises]);
+        let dailyExercises = dailyPool.slice(0, Math.min(6, dailyPool.length));
+        dailyExercises.forEach(ex => {
+            let output = ex.name;
+            if(ex.name === "Bench Press" && benchMax !== "unknown") output += " at 60% of your max: " + (benchMax*0.6) + " lbs";
+            if(ex.name === "Shoulder Press" && shoulderMax !== "unknown") output += " at 60% of your max: " + (shoulderMax*0.6) + " lbs";
+            if(ex.name === "Row" && rowMax !== "unknown") output += " at 60% of your max: " + (rowMax*0.6) + " lbs";
+            if(ex.name === "Squats" && squatMax !== "unknown") output += " at 60% of your max: " + (squatMax*0.6) + " lbs";
+            if(ex.name === "Deadlifts" && deadliftMax !== "unknown") output += " at 60% of your max: " + (deadliftMax*0.6) + " lbs";
+
+            if(level === "beginner" && !["Bench Press","Shoulder Press","Row","Squats","Deadlifts"].includes(ex.name)) output += " - 3 sets of 10";
+            if(level === "intermediate" && !["Bench Press","Shoulder Press","Row","Squats","Deadlifts"].includes(ex.name)) output += " - 4 sets of 15";
+
+            resultHTML += `<p>${output}</p>`;
+        });
+        resultHTML += `</details>`;
+    }
+
+    document.getElementById("result").innerHTML = resultHTML;
+}
+</script>
+
+</body>
+</html>
+
